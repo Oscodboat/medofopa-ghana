@@ -28,7 +28,7 @@ def scam_check(text):
     t=text.lower()
     return [w for w in SCAM_WORDS if w in t]
 
-menu=st.sidebar.radio("Menu",["Home","Register","Login","Discover","Matches","Chat","Safety","Admin"] if st.session_state.user=="admin" else ["Home","Register","Login","Discover","Matches","Chat","Safety"])
+menu=st.sidebar.radio("Menu",["Home","Register","Login","Admin Login","Discover","Matches","Chat","Safety","Admin"] if st.session_state.user=="admin" else ["Home","Register","Login","Admin Login","Discover","Matches","Chat","Safety"])
 if st.session_state.user:
     st.sidebar.success(f"Welcome {st.session_state.user}")
     if st.sidebar.button("Logout"):
@@ -41,7 +41,7 @@ if menu=="Home":
     st.warning("Never send money, MoMo, gift card or investment to a person you met online.")
 
 if menu=="Register":
-    st.header("Register - 18+ Only")
+    st.header("Register - 18+ Only - 1 Month Free Trial")
     name=st.text_input("Full name")
     username=st.text_input("Username")
     password=st.text_input("Password",type="password")
@@ -70,12 +70,21 @@ if menu=="Login":
     u=st.text_input("Username")
     p=st.text_input("Password",type="password")
     if st.button("Login"):
-        if u=="admin" and p=="admin123":
+        if False:
             st.session_state.user="admin"; st.success("Admin login"); st.rerun()
         elif u in st.session_state.users and st.session_state.users[u]["password"]==p:
             st.session_state.user=u; st.success("Login successful"); st.rerun()
         else: st.error("Wrong username or password. Register first.")
 
+if menu=="Admin Login":
+    st.header("Admin Login");ap=st.text_input("Admin Password",type="password",key="admin_pass")
+    if st.button("Login as Admin",key="admin_btn"):
+        admin_pw="CHANGE_ME_IN_SECRETS_2026@"
+        try:
+            if "ADMIN_PASSWORD" in st.secrets: admin_pw=str(st.secrets["ADMIN_PASSWORD"])
+        except Exception: pass
+        if ap==admin_pw: st.session_state.user="admin";st.success("Admin login");st.rerun()
+        else: st.error("Wrong admin password")
 if menu in ["Discover","Matches","Chat"] and not st.session_state.user:
     st.warning("Please Register and Login first."); st.stop()
 
@@ -142,4 +151,4 @@ if menu=="Admin":
     st.write("Reports:",st.session_state.reports)
     st.write("Blocked:",st.session_state.blocked)
 
-st.caption("MEDOFOPA Version 1.0 | Developed by DARKWAH BOATENG")
+st.caption("MEDOFOPA Version 1.1 | Developed by DARKWAH BOATENG")
